@@ -3,8 +3,10 @@ package com.example.jumping_minds_assignment.domain.models
 import android.os.Parcelable
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.squareup.moshi.JsonClass
 import kotlinx.parcelize.Parcelize
 
+@JsonClass(generateAdapter = true)
 @Parcelize
 @Entity(tableName = "anime")
 data class Anime(
@@ -36,31 +38,37 @@ data class Anime(
     val isFavourite :Boolean = false
 ):Parcelable
 
+@JsonClass(generateAdapter = true)
 @Parcelize
 data class Aired(
     val string: String?,
 ):Parcelable
 
+@JsonClass(generateAdapter = true)
 @Parcelize
 data class Genre(
     val name: String?,
 ):Parcelable
 
+@JsonClass(generateAdapter = true)
 @Parcelize
 data class Broadcast(
     val timezone: String?
 ):Parcelable
 
+@JsonClass(generateAdapter = true)
 @Parcelize
 data class Webp(
     val large_image_url: String?,
 ):Parcelable
 
+@JsonClass(generateAdapter = true)
 @Parcelize
 data class Images(
     val webp: Webp?
 ):Parcelable
 
+@JsonClass(generateAdapter = true)
 @Parcelize
 data class Trailer(
     val embed_url: String?,
@@ -69,6 +77,7 @@ data class Trailer(
     val images: ImagesX?,
 ):Parcelable
 
+@JsonClass(generateAdapter = true)
 @Parcelize
 data class ImagesX(
     val maximum_image_url:String?
